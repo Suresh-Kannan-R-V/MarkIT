@@ -1,0 +1,8 @@
+﻿D:\markit\MarkIT\src\screens\student\assessment\index.tsx
+D:\markit\MarkIT\src\screens\student\attendance\index.tsx
+D:\markit\MarkIT\src\screens\student\bookings\index.tsx
+D:\markit\MarkIT\src\screens\student\dashboard\index.tsx
+D:\markit\MarkIT\src\screens\student\pass\index.tsx
+D:\markit\MarkIT\src\screens\student\result\index.tsx
+D:\markit\MarkIT\src\screens\student\skills\Detail.tsx
+D:\markit\MarkIT\src\screens\student\skills\index.tsx

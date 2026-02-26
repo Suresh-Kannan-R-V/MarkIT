@@ -1,0 +1,10 @@
+src/components/topBar/index.tsx(1,10): error TS6133: 'Search' is declared but its value is never read.
+src/components/topBar/index.tsx(1,24): error TS6133: 'Clock' is declared but its value is never read.
+src/components/topBar/index.tsx(3,1): error TS6192: All imports in import declaration are unused.
+src/components/ui/Card.tsx(1,10): error TS1484: 'HTMLAttributes' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/ui/Input.tsx(1,10): error TS1484: 'InputHTMLAttributes' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/components/ui/Modal.tsx(1,10): error TS6133: 'Fragment' is declared but its value is never read.
+src/components/ui/Modal.tsx(1,20): error TS1484: 'ReactNode' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.
+src/layout/pages/index.tsx(10,11): error TS6133: 'isOpen' is declared but its value is never read.
+src/screens/student/dashboard/index.tsx(1,70): error TS6133: 'User' is declared but its value is never read.
+src/screens/student/skills/Detail.tsx(114,70): error TS2304: Cannot find name 'cn'.

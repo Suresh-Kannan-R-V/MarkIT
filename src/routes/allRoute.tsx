@@ -1,14 +1,58 @@
 import { Navigate } from "react-router-dom";
-import { Dashboard, Login, NotFound } from "../screens";
+import {
+  Login,
+  NotFound,
+  StudentDashboard,
+  MarkAttendance,
+  SkillList,
+  SkillDetail,
+  MyBookings,
+  Assessment,
+  Result,
+  MovementPass,
+  ClassCalendar
+} from "../screens";
 
 const privateRoutes = [
   {
     index: true,
-    element: <Navigate to="/auth/login" />,
+    element: <Navigate to="/dashboard" />,
   },
   {
     path: "dashboard",
-    element: <Dashboard />,
+    element: <StudentDashboard />,
+  },
+  {
+    path: "attendance",
+    element: <MarkAttendance />,
+  },
+  {
+    path: "calendar",
+    element: <ClassCalendar />,
+  },
+  {
+    path: "skills",
+    element: <SkillList />,
+  },
+  {
+    path: "skills/:id",
+    element: <SkillDetail />,
+  },
+  {
+    path: "bookings",
+    element: <MyBookings />,
+  },
+  {
+    path: "assessment/:id",
+    element: <Assessment />,
+  },
+  {
+    path: "result/:id",
+    element: <Result />,
+  },
+  {
+    path: "pass",
+    element: <MovementPass />,
   },
   {
     path: "*",
@@ -21,8 +65,6 @@ const publicRoutes = [
     path: "login",
     element: <Login />,
   },
-  // { path: "/forgot-password", element: <ForgotPassword /> },
-  // { path: "/reset-password/:token", element: <ResetPassword /> },
 ];
 
 export { privateRoutes, publicRoutes };

@@ -1,0 +1,9 @@
+src/screens/student/bookings/index.tsx(3,98): error TS6133: 'ShieldAlert' is declared but its value is never read.
+src/screens/student/calendar/index.tsx(1,10): error TS6133: 'ChevronLeft' is declared but its value is never read.
+src/screens/student/calendar/index.tsx(1,23): error TS6133: 'ChevronRight' is declared but its value is never read.
+src/screens/student/calendar/index.tsx(1,37): error TS6133: 'Clock' is declared but its value is never read.
+src/screens/student/calendar/index.tsx(99,46): error TS6133: 'i' is declared but its value is never read.
+src/screens/student/skills/Detail.tsx(3,10): error TS6133: 'Clock' is declared but its value is never read.
+src/screens/student/skills/Detail.tsx(3,63): error TS6133: 'Star' is declared but its value is never read.
+src/screens/student/skills/Detail.tsx(3,128): error TS6133: 'Hash' is declared but its value is never read.
+src/screens/student/skills/Detail.tsx(4,1): error TS6133: 'Button' is declared but its value is never read.

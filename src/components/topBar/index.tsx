@@ -1,138 +1,118 @@
-import { Search, Bell, Clock, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { FILE_BASE_URL } from "../../api/base";
+import { Bell, Menu, Search, UserCircle, LogOut, Settings, Activity } from "lucide-react";
 import { useCommonStore, useUserStore } from "../../store";
-import { cn } from "../../utils/helper";
-
-/* 🔹 Role config */
-const roleConfig: Record<
-  number,
-  { label: string; className: string }
-> = {
-  1: {
-    label: "Admin",
-    className: "bg-yellow-200 text-gray-800",
-  },
-  2: {
-    label: "Driver",
-    className: "bg-blue-200 text-blue-800",
-  },
-  3: {
-    label: "Customer",
-    className: "bg-green-200 text-green-800",
-  },
-};
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Topbar() {
-  const isOpen = useCommonStore((state) => state.isOpen);
-  const setState = useCommonStore((state) => state.setCommonStates);
+  const navigate = useNavigate();
+  const { isOpen, setCommonStates } = useCommonStore();
+  const { user, logout, role: storeRole } = useUserStore();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const user = useUserStore((state) => state.user);
+  const toggleSidebar = () => setCommonStates("isOpen", !isOpen);
 
-  const role = user?.userRole
-    ? roleConfig[user.userRole]
-    : null;
+  const userName = user?.name || "Student User";
+  const userRole = storeRole || "Academic Node";
 
   return (
-    <header className="bg-white flex items-center justify-between px-4 py-1 rounded-2xl shadow-md">
-      <div className="flex items-center gap-3">
-        <div onClick={() => setState("isOpen", !isOpen)} className="cursor-pointer p-2 rounded-md text-indigo-500 hover:bg-indigo-500/20 block md:hidden">
-          {
-            !isOpen ? (
-              <Menu size={18} strokeWidth={2.5} />
+    <header className="h-20 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 flex items-center justify-between px-6 md:px-10 sticky top-0 z-30 transition-all duration-300">
+      <div className="flex items-center gap-6 flex-1">
+        <button
+          onClick={toggleSidebar}
+          className="p-2.5 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-2xl lg:hidden text-slate-500 transition-all active:scale-90 border border-transparent hover:border-slate-200 dark:border-slate-800"
+        >
+          <Menu size={20} />
+        </button>
 
-            ) : (
-              <X size={18} strokeWidth={2.5} />
-            )
-          }
-        </div>
-        <div>
-          <p>MarkIT</p>
+        {/* Action-Oriented Search (Command Bar look) */}
+        <div className="hidden md:flex items-center max-w-[280px] w-full relative group">
+          <Search className="absolute left-4 text-slate-400/50 group-focus-within:text-primary-500 transition-colors" size={14} />
+          <input
+            placeholder="COMMAND / SEARCH..."
+            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl py-2.5 pl-10 pr-4 text-[10px] font-medium tracking-widest focus:ring-4 focus:ring-primary-500/5 focus:border-primary-500/30 transition-all outline-none text-slate-800 dark:text-slate-200 uppercase"
+          />
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
-        <div className="cursor-pointer p-2 rounded-md text-gray-500 hover:text-indigo-500 hover:bg-indigo-500/20 ease-in-out duration-300">
-          <Bell size={18} strokeWidth={2.5}/>
+      <div className="flex items-center gap-4 md:gap-8">
+        {/* Actions Center */}
+        <div className="flex items-center gap-5 mr-4">
+          <button className="relative p-2.5 text-slate-500 hover:text-primary-500 hover:bg-primary-50 rounded-2xl transition-all border border-transparent hover:border-primary-100 group">
+            <Bell size={18} />
+            <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-primary-500 rounded-full border-2 border-white" />
+          </button>
+
+          <div className="h-8 w-px bg-slate-100" />
+
+          <button
+            onClick={() => { logout(); navigate("/auth/login"); }}
+            className="flex items-center gap-2.5 px-4 h-10 bg-rose-50/50 hover:bg-rose-100 text-rose-600 rounded-2xl border border-rose-100/50 transition-all group"
+          >
+            <LogOut size={14} className="transition-transform group-hover:-translate-x-0.5" />
+            <span className="text-[11px] font-semibold uppercase tracking-widest hidden sm:block">Log Out</span>
+          </button>
         </div>
 
-        <ProfileSection user={user} role={role} />
+        {/* User Identity Center */}
+        <div className="flex items-center gap-4 pl-6 border-l border-slate-200 dark:border-slate-900">
+          <div className="text-right hidden sm:block space-y-0.5">
+            <p className="text-[11px] font-semibold text-slate-900 dark:text-white uppercase tracking-tight leading-none">
+              {userName}
+            </p>
+            <p className="text-[9px] font-medium text-primary-500 dark:text-primary-400 uppercase tracking-widest leading-none">
+              {userRole}
+            </p>
+          </div>
+
+          <div className="relative">
+            <button
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:border-primary-500/40 hover:bg-white dark:hover:bg-slate-950 transition-all duration-300 shadow-sm overflow-hidden active:scale-95"
+            >
+              <UserCircle size={22} />
+            </button>
+
+            {dropdownOpen && (
+              <>
+                <div className="fixed inset-0 z-10" onClick={() => setDropdownOpen(false)} />
+                <div className="absolute right-0 top-[120%] w-56 z-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-top-right">
+                  <div className="p-4 bg-gray-50/30 dark:bg-slate-800/20 flex flex-col items-center text-center border-b border-gray-100 dark:border-slate-800">
+                    <p className="text-[13px] font-medium text-gray-800 dark:text-white truncate w-full px-2 uppercase">{userName}</p>
+                    <p className="text-[10px] text-gray-400 font-medium truncate w-full px-2 mt-0.5 italic">{userRole}</p>
+                  </div>
+
+                  <div className="p-1">
+                    <button
+                      onClick={() => { setDropdownOpen(false); navigate("/profile"); }}
+                      className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-all group"
+                    >
+                      <Settings size={12} className="text-gray-400 group-hover:text-primary-600 opacity-60" />
+                      <span className="text-[10px] font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-[0.2em]">Settings</span>
+                    </button>
+                    <button
+                      onClick={() => { setDropdownOpen(false); navigate("/activity"); }}
+                      className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg transition-all group"
+                    >
+                      <Activity size={12} className="text-gray-400 group-hover:text-primary-600 opacity-60" />
+                      <span className="text-[10px] font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-[0.2em]">Activity</span>
+                    </button>
+
+                    <div className="h-px bg-gray-50 dark:bg-slate-800 my-1 mx-2 opacity-50" />
+
+                    <button
+                      onClick={() => { setDropdownOpen(false); logout(); navigate("/auth/login"); }}
+                      className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-rose-50 dark:hover:bg-rose-950/20 rounded-lg transition-all group"
+                    >
+                      <LogOut size={12} className="text-rose-400 group-hover:text-rose-600" />
+                      <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-[0.2em]">Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );
 }
-
-
-const ProfileSection = ({ user, role }: { user: any; role: any }) => {
-  const userName = user?.name || "Gustavo Xavier";
-  const userEmail = user?.email || "gustavo@example.com";
-  const profileImg = user?.imageUrl
-    ? `${FILE_BASE_URL}${user.imageUrl}`
-    : "https://i.pravatar.cc/40";
-
-  return (
-    <div className="group relative flex flex-col items-center justify-center p-2 cursor-pointer w-full">
-
-      {/* 1. Main Profile Row */}
-      <div className="flex items-center w-full justify-center lg:justify-start">
-        <div className="relative shrink-0 transition-transform duration-300 group-hover:scale-105">
-          <img
-            src={profileImg}
-            alt="profile"
-            className="size-7 rounded-full object-cover border-2 border-transparent group-hover:border-indigo-500 transition-all"
-          />
-          <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full" />
-        </div>
-
-        <div className="hidden lg:flex flex-col ml-3 leading-tight overflow-hidden transition-all duration-300">
-          <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate w-24">
-            {userName}
-          </span>
-          {role && (
-            <span className={cn(
-              "mt-1 inline-flex w-fit items-center rounded-full px-2 py-[1px] text-[10px] font-medium",
-              role.className
-            )}>
-              {role.label}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* 2. The Liquid Hover Card (Positioned Down) */}
-      <div className={cn(
-        "absolute top-full right-[2%] z-10",
-        "flex flex-col overflow-hidden whitespace-nowrap pointer-events-none",
-
-        "w-0 h-0 opacity-0 origin-top transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]",
-        "group-hover:min-w-64 group-hover:h-auto group-hover:opacity-100 group-hover:p-3 group-hover:pointer-events-auto",
-        "bg-white dark:bg-slate-900 border-2 border-indigo-500 dark:border-slate-800 shadow-xl rounded-2xl backdrop-blur-xl"
-      )}>
-        <p className="text-sm text-indigo-500 font-bold uppercase">Profile Details</p>
-        <div className="flex flex-col gap-0">
-          <h4 className="text-base font-bold text-slate-900 dark:text-white mt-1">
-            {userName}
-          </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {userEmail}
-          </p>
-
-          <div className="h-px bg-slate-200 dark:bg-slate-700 my-2 w-full" />
-
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-slate-500">Role:</span>
-              <span className={cn("px-2 py-0.5 rounded-md font-bold", role?.className || "bg-slate-100")}>
-                {role?.label || "User"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="text-slate-500">ID:</span>
-              <span className="text-slate-600 dark:text-slate-300">#88291</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};

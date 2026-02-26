@@ -1,0 +1,16 @@
+D:\markit\MarkIT\src\screens\student\assessment
+D:\markit\MarkIT\src\screens\student\attendance
+D:\markit\MarkIT\src\screens\student\bookings
+D:\markit\MarkIT\src\screens\student\calendar
+D:\markit\MarkIT\src\screens\student\dashboard
+D:\markit\MarkIT\src\screens\student\pass
+D:\markit\MarkIT\src\screens\student\result
+D:\markit\MarkIT\src\screens\student\skills
+D:\markit\MarkIT\src\screens\student\assessment\index.tsx
+D:\markit\MarkIT\src\screens\student\attendance\index.tsx
+D:\markit\MarkIT\src\screens\student\bookings\index.tsx
+D:\markit\MarkIT\src\screens\student\dashboard\index.tsx
+D:\markit\MarkIT\src\screens\student\pass\index.tsx
+D:\markit\MarkIT\src\screens\student\result\index.tsx
+D:\markit\MarkIT\src\screens\student\skills\Detail.tsx
+D:\markit\MarkIT\src\screens\student\skills\index.tsx
